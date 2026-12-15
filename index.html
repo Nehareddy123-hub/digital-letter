@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: white;
+    background: #160c20;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+      linear-gradient(135deg,
+      rgba(20,5,25,.72),
+      rgba(100,15,65,.55),
+      rgba(15,10,35,.75)),
+      url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600")
+      center/cover;
+    animation: backgroundMove 25s infinite alternate;
+    transition: background-image 1s;
+}
+
+@keyframes backgroundMove {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(
+        circle at center,
+        transparent,
+        rgba(0,0,0,.5)
+    );
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    color: #ff8eb7;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: .8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN SCREEN */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 550px;
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.intro h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(40px, 8vw, 70px);
+    color: #ffd1e5;
+    text-shadow: 0 0 25px #ff70b5;
+}
+
+.intro p {
+    margin: 20px 0;
+    line-height: 1.8;
+    color: #ffe6f0;
+}
+
+.envelope {
+    width: 180px;
+    height: 125px;
+    margin: 40px auto;
+    position: relative;
+    background: #e98ab2;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 40px rgba(255,120,180,.55);
+    transition: .5s;
+}
+
+.envelope:hover {
+    transform: scale(1.08);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-top: 75px solid #ffb4d0;
+    transform-origin: top;
+    transition: .7s;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "❤️";
+    position: absolute;
+    top: 65px;
+    left: 75px;
+    font-size: 30px;
+}
+
+.open-text {
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    width: min(720px, 100%);
+    margin: 40px auto;
+    padding: 35px 28px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 25px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 50px rgba(255,120,190,.2);
+    animation: letterOpen 1.5s ease;
+}
+
+@keyframes letterOpen {
+    from { opacity: 0; transform: translateY(50px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.letter h2 {
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    font-size: clamp(35px, 7vw, 55px);
+    color: #ffd1e5;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 2;
+    margin: 17px 0;
+    color: #fff1f6;
+}
+
+.highlight {
+    color: #ffb4d0;
+    font-weight: 600;
+}
+
+.quote {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px !important;
+    color: #ffd1e5 !important;
+    margin: 30px 0 !important;
+}
+
+.signature {
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px !important;
+    color: #ffc1dd !important;
+    margin-top: 35px !important;
+}
+
+/* PICKUP LINES */
+
+.pickup {
+    text-align: center;
+    margin: 35px 0;
+    padding: 20px;
+    background: rgba(255,255,255,.08);
+    border-radius: 18px;
+}
+
+.pickup h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    color: #ffd1e5;
+    margin-bottom: 15px;
+}
+
+.pickup p {
+    font-style: italic;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    padding: 13px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    background: linear-gradient(135deg,#ff80b5,#d84f91);
+    color: white;
+    font-family: 'Poppins';
+    font-size: 13px;
+    margin: 8px;
+    box-shadow: 0 5px 20px rgba(255,100,170,.3);
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+}
+
+.controls {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #ffc9df;
+    font-size: 12px;
+}
+
+@media(max-width:500px) {
+    .letter { padding: 25px 18px; }
+    .letter p { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+<div class="overlay"></div>
+
+<div class="controls">
+    <button onclick="toggleMusic()" id="musicBtn">
+        🎵 Play Music
+    </button>
+</div>
+
+<div class="container">
+
+    <div class="intro" id="intro">
+
+        <h1>Heyyy, prashanthi ❤️</h1>
+
+        <p>
+            I have something special for you...
+            Something made with a little love,
+            a little craziness and lots of feelings.
+        </p>
+
+        <div class="envelope" id="envelope"
+             onclick="openLetter()"></div>
+
+        <div class="open-text">
+            ✨ TOUCH THE LETTER TO OPEN ✨
+        </div>
+
+    </div>
+
+    <div class="letter" id="letter">
+
+        <h2>To My Favourite Person ❤️</h2>
+
+        <p>
+            Heyyy prashanthi ...
+        </p>
+
+        <p>
+            I don't know how to explain everything I feel,
+            but some people enter our lives and slowly
+            become a beautiful part of our everyday happiness.
+            And you are one of those people.
+        </p>
+
+        <p>
+            Sometimes a simple conversation,
+            a silly joke, a random smile or even a small
+            moment can make an ordinary day feel special.
+            That's the magic of having someone like you.
+        </p>
+
+        <p>
+            <span class="highlight">Nuvvu na life lo oka special person.</span>
+            Netho matladithe entha problems unna,
+            konchem happiness vachinattu anipisthundhi.
+            Some bonds don't need perfect words.
+            They just need genuine feelings.
+        </p>
+
+        <p>
+            I may not express everything perfectly.
+            I may sometimes irritate you, tease you
+            or act completely crazy...
+            but behind all that is a heart that genuinely
+            wishes happiness for you.
+        </p>
+
+        <p class="quote">
+            "Some people are not just memories,
+            they become the reason behind our smiles." ❤️
+        </p>
+
+        <p>
+            Life will take us through different situations,
+            different places and different phases.
+            But I hope you always remember that
+            you are someone worth appreciating.
+        </p>
+
+        <p>
+            <span class="highlight">
+            Nuvvu eppudu happy ga undali.
+            Nee dreams anni nijam avvali.
+            And never stop being the beautiful person you are.
+            </span>
+        </p>
+
+        <div class="pickup">
+
+            <h3>A Little Something For You 💗</h3>
+
+            <p>
+                Are you a magician?
+                Because whenever you appear,
+                everything else disappears. ✨
+            </p>
+
+            <p>
+                If happiness had a face,
+                I think it would look a little like you. 🌸
+            </p>
+
+            <p>
+                You're not a notification,
+                but somehow you make my day better. 🥹
+            </p>
+
+        </div>
+
+        <p class="quote">
+            "In a world full of temporary moments,
+            some people feel like forever." 💕
+        </p>
+
+        <p>
+            Finally, this little letter is just a reminder
+            that you are appreciated more than words can say.
+            Keep smiling, keep shining and keep being you.
+        </p>
+
+        <p class="signature">
+            With lots of love,<br>
+            Yours Neha❤️
+        </p>
+
+        <div style="text-align:center;margin-top:30px;">
+
+            <button onclick="changeBackground()">
+                🌷 Change Background
+            </button>
+
+            <button onclick="showSurprise()">
+                🎁 One More Surprise
+            </button>
+
+        </div>
+
+        <div class="footer">
+            Made with endless love and a little madness ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ORIGINAL ROMANTIC INSTRUMENTAL MUSIC */
+
+let audioContext;
+let musicPlaying = false;
+let melodyTimer;
+let noteIndex = 0;
+
+const melody = [
+    261.63, 329.63, 392.00, 329.63,
+    293.66, 349.23, 440.00, 392.00,
+    261.63, 329.63, 392.00, 523.25,
+    440.00, 392.00, 349.23, 293.66
+];
+
+function playNote(freq) {
+
+    if (!audioContext || !musicPlaying) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(
+        0.0001,
+        audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.055,
+        audioContext.currentTime + 0.15
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + 1.2
+    );
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start();
+    osc.stop(audioContext.currentTime + 1.3);
+}
+
+function toggleMusic() {
+
+    if (!audioContext) {
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    musicPlaying = !musicPlaying;
+
+    const btn = document.getElementById("musicBtn");
+
+    if (musicPlaying) {
+
+        btn.innerHTML = "⏸ Pause Music";
+
+        playNote(melody[noteIndex % melody.length]);
+
+        melodyTimer = setInterval(() => {
+
+            if (musicPlaying) {
+                noteIndex++;
+                playNote(melody[noteIndex % melody.length]);
+            }
+
+        }, 650);
+
+    } else {
+
+        btn.innerHTML = "🎵 Play Music";
+        clearInterval(melodyTimer);
+
+    }
+}
+
+/* OPEN LETTER */
+
+function openLetter() {
+
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    if (!musicPlaying) {
+        toggleMusic();
+    }
+
+    setTimeout(() => {
+
+        document.getElementById("intro").style.display = "none";
+
+        document.getElementById("letter").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 900);
+
+}
+
+/* BACKGROUND CHANGER */
+
+const backgrounds = [
+
+    "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600",
+
+    "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600",
+
+    "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1600",
+
+    "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1600",
+
+    "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=1600"
+
+];
+
+let bgIndex = 0;
+
+function changeBackground() {
+
+    bgIndex = (bgIndex + 1) % backgrounds.length;
+
+    const bg = document.getElementById("background");
+
+    bg.style.backgroundImage =
+        `linear-gradient(135deg,
+        rgba(20,5,25,.68),
+        rgba(100,15,65,.50)),
+        url("${backgrounds[bgIndex]}")`;
+
+}
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const symbols = ["❤️","💕","💗","💖","✨","🌸"];
+
+    heart.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+
+}
+
+setInterval(createHeart, 700);
+
+/* SURPRISE */
+
+function showSurprise() {
+
+    alert(
+        "One last thing, prashanthi! ❤️\n\n" +
+        "Never underestimate how special you are.\n\n" +
+        "Keep smiling. You deserve all the happiness in this world! 🥹💕"
+    );
+
+}
+
+/* START BACKGROUND */
+
+document.getElementById("background").style.backgroundImage =
+    `linear-gradient(135deg,
+    rgba(20,5,25,.72),
+    rgba(100,15,65,.55)),
+    url("${backgrounds[0]}")`;
+
+</script>
+
+</body>
+</html>
